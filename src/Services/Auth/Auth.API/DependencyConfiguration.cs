@@ -20,8 +20,11 @@ public static class DependencyConfiguration
 
     public static IServiceCollection AddApiServices(this IServiceCollection services, IConfiguration configuration)
     {
-        services.AddFastEndpoints()
+        services
+            .AddFastEndpoints()
             .SwaggerDocument()
+            .AddEndpointsApiExplorer()
+            .AddSwaggerGen()
             .AddJwtAuthentication(configuration)
             .AddJwtIdentity(configuration)
             .AddAuthorization();

@@ -4,6 +4,7 @@ using Microsoft.Extensions.Hosting;
 using Blocks.EntityFrameworkCore;
 using Auth.Domain.Persons;
 using Auth.Domain.Users;
+using Auth.Domain.Roles;
 
 
 namespace Auth.Persistence.Data.Test;
@@ -23,33 +24,43 @@ public static class Seed
         const string DefaultPassword = "Pass.123!";
         using var transaction = context.Database.BeginTransaction();
 
-        var persons = context.LoadFromJson<Person>();
-
-        context.UseManualGenerateId<User>(true);
-        foreach (var person in persons)
+        var roles = context.LoadFromJson<Role>(folderPath: "Data/Master");
+        using (context.UseManualGenerateId<Role>(true))
         {
-            var user = person.User;
-            person.User = null;
-            context.Persons.Add(person);
+            context.Roles.AddRange(roles);
             context.SaveChanges();
-
-            if (user != null)
-            {
-                user.UserName = person.Email;
-                user.Email = person.Email;
-                user.PersonId = person.Id;
-                user.Id = person.Id;
-
-                var result = userManager.CreateAsync(user, DefaultPassword).GetAwaiter().GetResult();
-                if (!result.Succeeded)
-                {
-                    throw new Exception($"User creation failed for {person.Email}");
-                }
-                person.UserId = user.Id;
-            }
         }
 
-        context.SaveChanges();
+        var persons = context.LoadFromJson<Person>();
+
+        using (context.UseManualGenerateId<User>(true))
+        {
+            foreach (var person in persons)
+            {
+                var user = person.User;
+                person.User = null;
+                context.Persons.Add(person);
+                context.SaveChanges();
+
+                if (user != null)
+                {
+                    user.UserName = person.Email;
+                    user.Email = person.Email;
+                    user.PersonId = person.Id;
+                    user.Id = person.Id;
+
+                    var result = userManager.CreateAsync(user, DefaultPassword).GetAwaiter().GetResult();
+                    if (!result.Succeeded)
+                    {
+                        throw new Exception($"User creation failed for {person.Email}");
+                    }
+                    person.UserId = user.Id;
+                }
+            }
+
+            context.SaveChanges();
+        }
+
         transaction.Commit();
     }
 }

@@ -25,6 +25,9 @@
   </ItemGroup>
 
   <ItemGroup>
+    <None Update="Data\Master\Role.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Update="Data\Test\Person.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>

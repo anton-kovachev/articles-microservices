@@ -41,7 +41,7 @@ public class ApproveArticleCommandHandler(
 
     private async Task<Person> GetOrCreatePersonByUserId(int userId, CancellationToken cancellationToken)
     {
-        var person = Guard.NotFound(await _personRepository.GetByUserIdAsync(userId));
+        var person = await _personRepository.GetByUserIdAsync(userId);
         if (person is null)
         {
             var response = await _personClient.GetPersonByUserIdAsync(new GetPersonByIdRequest { UserId = userId }, new CallOptions(cancellationToken: cancellationToken));

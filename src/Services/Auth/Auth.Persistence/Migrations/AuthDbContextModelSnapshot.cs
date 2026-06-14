@@ -390,18 +390,18 @@ namespace Auth.Persistence.Migrations
                                 .HasColumnType("int");
 
                             b1.Property<string>("Affiliation")
-                                .HasMaxLength(32)
-                                .HasColumnType("nvarchar(32)")
+                                .HasMaxLength(256)
+                                .HasColumnType("nvarchar(256)")
                                 .HasColumnName("Affiliation");
 
                             b1.Property<string>("CompanyName")
-                                .HasMaxLength(32)
-                                .HasColumnType("nvarchar(32)")
+                                .HasMaxLength(128)
+                                .HasColumnType("nvarchar(128)")
                                 .HasColumnName("CompanyName");
 
                             b1.Property<string>("Position")
-                                .HasMaxLength(32)
-                                .HasColumnType("nvarchar(32)")
+                                .HasMaxLength(64)
+                                .HasColumnType("nvarchar(64)")
                                 .HasColumnName("Position");
 
                             b1.HasKey("PersonId");

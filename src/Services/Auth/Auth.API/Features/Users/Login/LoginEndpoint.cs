@@ -24,9 +24,10 @@ namespace Auth.API.Features.Users.Login
                 throw new BadRequestException($"Invalid credentials for {command.Email}.");
 
             var userRoles = await _userManager.GetRolesAsync(user);
-            var jwtToken = _tokenFactory.GenerateJWTToken(user.Id.ToString(), user.Person.FullName, user.Email, userRoles, Enumerable.Empty<Claim>());
+            var jwtToken = _tokenFactory.GenerateJWTToken(user.Id.ToString(), user.Person.FullName, user.Email!, userRoles, Enumerable.Empty<Claim>());
             var refreshToken = _tokenFactory.GenerateRefreshToken(HttpContext.GetClientIpAddress());
             user.AddRefreshToken(refreshToken);
+            await _personRepository.SaveChangesAsync();
 
             await Send.OkAsync(new LoginResponse(user.Email, jwtToken, refreshToken.Token));
         }

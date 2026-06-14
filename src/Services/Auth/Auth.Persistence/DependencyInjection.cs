@@ -16,6 +16,7 @@ public static class DependencyInjection
         });
 
         services.AddScoped<PersonRepository>();
+        services.AddScoped<UserRepository>();
         return services;
     }
 }
