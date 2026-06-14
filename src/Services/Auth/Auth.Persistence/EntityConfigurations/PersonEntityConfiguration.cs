@@ -39,15 +39,15 @@ public class PersonEntityConfiguration : EntityConfiguration<Person>
         builder.OwnsOne(e => e.ProfessionalProfile, b =>
         {
             b.Property(x => x.Position)
-                .HasMaxLength(MaxLength.C32)
+                .HasMaxLength(MaxLength.C64)
                 .HasColumnNameAsProperty();
 
             b.Property(x => x.CompanyName)
-                .HasMaxLength(MaxLength.C32)
+                .HasMaxLength(MaxLength.C128)
                 .HasColumnNameAsProperty();
 
             b.Property(x => x.Affiliation)
-                .HasMaxLength(MaxLength.C32)
+                .HasMaxLength(MaxLength.C256)
                 .HasColumnNameAsProperty();
 
             b.WithOwner(); // required to avoid navigation issues

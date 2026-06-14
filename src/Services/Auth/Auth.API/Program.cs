@@ -3,6 +3,8 @@ using Auth.API.Features.Persons;
 using Auth.Application;
 using Auth.Persistence;
 using Auth.Persistence.Data.Test;
+using Blocks.FastEndpoints;
+using Blocks.AspNetCore.Middlewares;
 using Blocks.EntityFrameworkCore.Extensions;
 using FastEndpoints.Swagger;
 
@@ -10,26 +12,28 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.ConfigureApiOptions(builder.Configuration);
 builder.Services
-    .AddApplicationServices()
     .AddApiServices(builder.Configuration)
+    .AddApplicationServices()
     .AddPersistenceServices(builder.Configuration);
 
 var app = builder.Build();
+app.Migrate<AuthDbContext>();
 
 if (builder.Environment.IsDevelopment())
 {
-    app.Migrate<AuthDbContext>();
     app.SeedTestData();
 }
 
 app
+    .UseSwagger()
+    .UseSwaggerUI()
+    .UseMiddleware<GlobalExceptionMiddleware>()
     .UseHttpsRedirection()
     .UseRouting()
     .UseAuthentication()
-    .UseAuthentication()
-    .UseFastEndpoints()
+    .UseAuthorization()
+    .UseCustomFastEndpoints()
     .UseSwaggerGen();
 
 app.MapGrpcService<PersonGrpcService>();
-app.MapFastEndpoints();
 app.Run();

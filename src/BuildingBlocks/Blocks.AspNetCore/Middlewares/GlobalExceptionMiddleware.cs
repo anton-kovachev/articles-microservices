@@ -1,6 +1,8 @@
 ﻿using Blocks.Domain;
 using Blocks.Exceptions;
+using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
+using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using System.Net;
 using System.Text.Json;
@@ -8,7 +10,7 @@ using ValidationException = FluentValidation.ValidationException;
 
 namespace Blocks.AspNetCore.Middlewares;
 
-public sealed class GlobalExceptionMiddleware(RequestDelegate _next, ILogger<GlobalExceptionMiddleware> _logger)
+public sealed class GlobalExceptionMiddleware(RequestDelegate _next, IWebHostEnvironment environment, ILogger<GlobalExceptionMiddleware> _logger)
 {
     public static HttpStatusCode MapStatusCode(Exception ex) => ex switch
     {
@@ -56,7 +58,7 @@ public sealed class GlobalExceptionMiddleware(RequestDelegate _next, ILogger<Glo
         {
             context.Response.StatusCode,
             exception.Message,
-            Details = exception.StackTrace
+            Details = environment.IsDevelopment() ? exception.StackTrace : null
         };
 
         var jsonResponse = JsonSerializer.Serialize(response);

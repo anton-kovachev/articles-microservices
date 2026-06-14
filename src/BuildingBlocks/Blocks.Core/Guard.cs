@@ -4,7 +4,7 @@ namespace Blocks.Core
 {
     public static class Guard
     {
-        public static void ThrowIfNullOrWhiteSpace(string value) => ArgumentException.ThrowIfNullOrWhiteSpace(value);
+        public static void ThrowIfNullOrWhiteSpace(string? value) => ArgumentException.ThrowIfNullOrWhiteSpace(value);
         public static void ThrowIfNotEqual<T>(T value, T other) where T : IEquatable<T> => 
             ArgumentOutOfRangeException.ThrowIfNotEqual(value, other);
 
@@ -19,5 +19,8 @@ namespace Blocks.Core
 
         public static T NotFound<T>(T? value) where T : class
             => value ?? throw new NotFoundException($"{typeof(T).Name} not found.");
+
+        public static T NotFound<T>(T? value, string message) where T : class
+            => value ?? throw new NotFoundException(message);
     }
 }

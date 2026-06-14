@@ -1,9 +1,8 @@
 ﻿using Mapster;
-using Microsoft.AspNetCore.Identity;
 
 namespace Auth.Domain.Users;
 
-public partial class UserRole : IdentityUserRole<int>
+public partial class UserRole
 {
     public static UserRole Create(IUserRole userRoleInfo)
     {
@@ -16,6 +15,7 @@ public partial class UserRole : IdentityUserRole<int>
             throw new ArgumentException("Expiring date must be after the start date", nameof(userRoleInfo.ExpiringDate));
 
         var userRole = userRoleInfo.Adapt<UserRole>();
+        userRole.RoleId = (int)userRoleInfo.Type;
         return userRole;
     }
 }
