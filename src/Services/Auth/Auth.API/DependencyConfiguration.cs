@@ -6,7 +6,8 @@ using System.Security.Claims;
 using Articles.Security;
 using Auth.Domain.Persons;
 using ProtoBuf.Grpc.Server;
-using Blocks.Core.Security;
+using Microsoft.AspNetCore.DataProtection;
+using Microsoft.AspNetCore.DataProtection.AuthenticatedEncryption.ConfigurationModel;
 
 namespace Auth.API;
 
@@ -15,6 +16,7 @@ public static class DependencyConfiguration
     public static IServiceCollection ConfigureApiOptions(this IServiceCollection services, IConfiguration configuration)
     {
         services.AddAndValiadateOptions<JwtOptions>(configuration);
+
         return services;
     }
 
@@ -53,9 +55,25 @@ public static class DependencyConfiguration
         .AddSignInManager<SignInManager<User>>()
         .AddDefaultTokenProviders();
 
+        //services.AddDataProtection()
+        //    .SetApplicationName("IdentityServer")
+        //    .DisableAutomaticKeyGeneration()
+        //    //.PersistKeysToFileSystem(new DirectoryInfo(@"/app/DataProtection-Keys"))
+        //    .UseCryptographicAlgorithms(new AuthenticatedEncryptorConfiguration
+        //    {
+        //        EncryptionAlgorithm = Microsoft.AspNetCore.DataProtection.AuthenticatedEncryption.EncryptionAlgorithm.AES_256_CBC,
+        //        ValidationAlgorithm = Microsoft.AspNetCore.DataProtection.AuthenticatedEncryption.ValidationAlgorithm.HMACSHA256
+        //    });
+
         services.Configure<IdentityOptions>(options =>
         {
             options.ClaimsIdentity.RoleClaimType = ClaimTypes.Role;
+            //options.Stores.ProtectPersonalData = false;
+        });
+
+        services.Configure<DataProtectionTokenProviderOptions>(o =>
+        {
+            o.TokenLifespan = TimeSpan.FromHours(3);
         });
 
         return services;

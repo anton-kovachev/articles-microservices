@@ -1,10 +1,10 @@
 ﻿using Articles.Abstractions.Enums;
-using Auth.Domain.Users;
 
-namespace Auth.Domain.Persons;
+namespace Articles.Abstractions;
 
 public interface IPersonCreationInfo
 {
+    string Email { get; }
     string FirstName { get; }
     string LastName { get; }
     Gender Gender { get; }

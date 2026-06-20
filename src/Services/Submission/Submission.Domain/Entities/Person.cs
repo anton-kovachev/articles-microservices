@@ -8,7 +8,7 @@ public partial class Person : IEntity<int>
     public required string FirstName { get; init; }
     public required string LastName { get; init; }
     public string FullName => $"{FirstName} {LastName}".Trim();
-    public string? Title { get; set; }
+    public string? Honorific { get; set; }
     public required EmailAddress Email { get; init; }
     public required string Affiliation { get; set; }
     public int? UserId { get; init; }

@@ -7,7 +7,7 @@ public record CreateArticleCommand(int JournalId, string Title, string Scope, Ar
     public override ArticleActionType ActionType => ArticleActionType.Create;
 };
 
-public class CreateArticleCommandValidator : ArticleCommandValidator<CreateArticleCommand>
+public class CreateArticleCommandValidator : AbstractValidator<CreateArticleCommand>
 {
     public CreateArticleCommandValidator()
     {

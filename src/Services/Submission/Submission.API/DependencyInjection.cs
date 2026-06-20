@@ -23,8 +23,7 @@ namespace Submission.API
                 {
                     opts.SerializerOptions.PropertyNameCaseInsensitive = true;
                     opts.SerializerOptions.Converters.Add(new JsonStringEnumConverter());
-                })
-               ;
+                });
 
             return services;
         }
@@ -34,7 +33,9 @@ namespace Submission.API
             services
                 .AddMemoryCache()             //Basic Caching
                 .AddEndpointsApiExplorer()    //Minimal API docs (Swagger)
-                .AddSwaggerGen();             //Swagger setup
+                .AddSwaggerGen()             //Swagger setup
+                .AddJwtAuthentication(configuration)
+                .AddAuthorization();
 
             services
                 .AddHttpContextAccessor()

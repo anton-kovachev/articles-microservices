@@ -19,7 +19,7 @@ public class PersonEntityConfiguration : EntityConfiguration<Person>
 
         builder.Property(e => e.FirstName).IsRequired().HasMaxLength(MaxLength.C64);
         builder.Property(e => e.LastName).IsRequired().HasMaxLength(MaxLength.C64);
-        builder.Property(e => e.Title).HasMaxLength(MaxLength.C64);
+        builder.Property(e => e.Honorific).HasMaxLength(MaxLength.C64);
         builder.Property(e => e.Affiliation).HasMaxLength(MaxLength.C512).IsRequired()
             .HasComment("Institution or organization they are associated with when they conduct their research.");
         builder.Property(e => e.UserId).IsRequired(false);

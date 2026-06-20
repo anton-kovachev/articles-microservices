@@ -1,11 +1,13 @@
 ﻿using Blocks.Core;
 using Blocks.Domain.ValueObjects;
+using System.Text.Json.Serialization;
 using System.Text.RegularExpressions;
 
 namespace Auth.Domain.Persons.ValueObjects;
 
 public class EmailAddress : StringValueObject
 {
+    [JsonConstructor]
     private EmailAddress(string value)
     {
         Value = value;

@@ -18,6 +18,6 @@ public class CreateUserCommand : IUserCreationInfo
     IReadOnlyList<IUserRole> IUserCreationInfo.UserRoles => UserRoles; 
 }
 
-public record UserRoleDto(UserRoleType Type, DateTime? StartDate, DateTime? ExpiringDate) : IUserRole;
+public record UserRoleDto(UserRoleType RoleType, DateTime? StartDate, DateTime? ExpiringDate) : IUserRole;
 
 public record CreateUserResponse(string Email, int UserId, string Token);

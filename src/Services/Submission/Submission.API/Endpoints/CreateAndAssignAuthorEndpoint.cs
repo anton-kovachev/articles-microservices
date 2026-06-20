@@ -1,7 +1,7 @@
 ﻿using MediatR;
 using Articles.Security;
-using Articles.Abstractions.Enums;
 using Submission.Application.Features.CreateAndAssignAuthor;
+using Microsoft.AspNetCore.Mvc;
 
 namespace Submission.API.Endpoints;
 
@@ -9,12 +9,12 @@ public static class CreateAndAssignAuthorEndpoint
 {
     public static void Map(this IEndpointRouteBuilder app)
     {
-        app.MapPost("api/article/{articleId:int}/authors", async (int articleId, CreateAndAssignAuthorCommand command, ISender sender) =>
+        app.MapPost("articles/{articleId:int}/authors", async (int articleId, [FromBody] CreateAndAssignAuthorCommand command, ISender sender) =>
         {
             var response = await sender.Send(command with { ArticleId = articleId });
             return Results.Ok(response);
         })
-        .RequireRoleAuthorization(Role.CORAUT)
+        .RequireRoleAuthorization(Role.USERADMIN)
         .WithName("CreateAndAssignAuthor")
         .WithTags("Articles")
         .Produces(StatusCodes.Status200OK)

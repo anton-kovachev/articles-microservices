@@ -44,7 +44,7 @@ public class ApproveArticleCommandHandler(
         var person = await _personRepository.GetByUserIdAsync(userId);
         if (person is null)
         {
-            var response = await _personClient.GetPersonByUserIdAsync(new GetPersonByIdRequest { UserId = userId }, new CallOptions(cancellationToken: cancellationToken));
+            var response = await _personClient.GetPersonByUserIdAsync(new GetPersonByUserIdRequest { UserId = userId }, new CallOptions(cancellationToken: cancellationToken));
             person = Person.Create(response.PersonInfo);
 
             await _personRepository.AddAsync(person, cancellationToken);
