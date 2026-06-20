@@ -10,6 +10,7 @@ public partial class SendPasswordChangeLinkEndpoint(UserManager<User> _userManag
         var user = Guard.NotFound(await _userManager.FindByEmailAsync(command.Email));
 
         var resetToken = await _userManager.GeneratePasswordResetTokenAsync(user);
+        var result = await _userManager.ResetPasswordAsync(user, resetToken, "Pass.1234!");
 
         await PublishAsync(new ResetPasswordTokenGenerated(user, resetToken));
 

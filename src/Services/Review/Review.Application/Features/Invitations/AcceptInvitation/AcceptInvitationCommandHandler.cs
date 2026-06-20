@@ -25,7 +25,7 @@ public class AcceptInvitationCommandHandler(
 
             if (reviewer == null)
             {
-                var personResponse = await _personClient.GetPersonByUserIdAsync(new GetPersonByIdRequest() { UserId = invitation.UserId.Value });
+                var personResponse = await _personClient.GetPersonByUserIdAsync(new GetPersonByUserIdRequest() { UserId = invitation.UserId.Value });
                 reviewer = Reviewer.Create(personResponse.PersonInfo, new HashSet<int> { article.JournalId }, command);
                 await _reviewerRepository.AddAsync(reviewer, cancellationToken);
             }

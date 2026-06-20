@@ -8,8 +8,6 @@ internal class CreateArticleCommandHandler(JournalRepository _journalRepository)
     public async Task<IdResponse> Handle(CreateArticleCommand command, CancellationToken cancellationToken)
     {
         var journal = await _journalRepository.FindByIdOrThrowAsync(command.JournalId);
-        if (journal is null)
-            throw new NotFoundException("Journal cannot be found");
 
         var article = journal.CreateArticle(command.Title, command.ArticleType, command.Scope);
         await AssignCurrentUserAsAuthor(article, command);

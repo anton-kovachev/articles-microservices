@@ -27,7 +27,11 @@ namespace Auth.API.Features.Users.Login
             var jwtToken = _tokenFactory.GenerateJWTToken(user.Id.ToString(), user.Person.FullName, user.Email!, userRoles, Enumerable.Empty<Claim>());
             var refreshToken = _tokenFactory.GenerateRefreshToken(HttpContext.GetClientIpAddress());
             user.AddRefreshToken(refreshToken);
-            await _personRepository.SaveChangesAsync();
+
+            var userResult = await _userManager.UpdateAsync(user);
+            if (!userResult.Succeeded)
+                throw new BadHttpRequestException("Could not persist refresh token");
+
 
             await Send.OkAsync(new LoginResponse(user.Email, jwtToken, refreshToken.Token));
         }

@@ -13,7 +13,7 @@ public partial class Person
             Email = EmailAddress.Create(personInfo.Email),
             FirstName = personInfo.FirstName,
             LastName = personInfo.LastName,
-            Title = personInfo.Honorific,
+            Honorific = personInfo.Honorific,
             Affiliation = personInfo.ProfessionalProfile!.Affiliation
         };
     }

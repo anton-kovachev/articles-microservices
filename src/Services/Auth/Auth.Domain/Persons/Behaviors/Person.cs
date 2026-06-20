@@ -1,16 +1,13 @@
-﻿using Auth.Domain.Persons.ValueObjects;
+﻿using Articles.Abstractions;
+using Auth.Domain.Persons.ValueObjects;
 using Auth.Domain.Users;
-using Blocks.Core.Extensions;
 
 namespace Auth.Domain.Persons;
 
 public partial class Person
 {
-    public static Person Create(IUserCreationInfo userInfo)
+    public static Person Create(IPersonCreationInfo userInfo)
     {
-        if (userInfo.UserRoles.IsNullOrEmpty())
-            throw new Exception();
-
         var person= new Person
         {
             FirstName = userInfo.FirstName,
@@ -19,7 +16,7 @@ public partial class Person
             Gender = userInfo.Gender,
             PictureUrl = userInfo.PictureUrl,
             Honorific = HonorificTitle.FromEnum(userInfo.Honorific),
-            ProfessionalProfile = ProfessionalProfile.Create(userInfo.Position, userInfo.CompanyName, userInfo.Affiliation),
+            ProfessionalProfile = ProfessionalProfile.Create(userInfo.Position, userInfo.CompanyName, userInfo.Affiliation)
         };
 
         //TODO: Add User Created domain event
@@ -30,5 +27,7 @@ public partial class Person
     {
         this.UserId = user.Id;
         this.Email = user.NormalizedEmail!;
+        user.PersonId = Id;
+        user.Person = this;
     }
 }

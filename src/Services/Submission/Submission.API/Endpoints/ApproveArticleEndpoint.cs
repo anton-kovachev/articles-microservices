@@ -10,7 +10,7 @@ public static class ApproveArticleEndpoint
 {
     public static void Map(this IEndpointRouteBuilder app)
     {
-        app.MapPost("api/articles/{articleId:int}:approve", ([FromRoute] int articleId, [FromBody] ApproveArticleCommand command, ISender send) =>
+        app.MapPost("articles/{articleId:int}:approve", ([FromRoute] int articleId, [FromBody] ApproveArticleCommand command, ISender send) =>
         {
             var response = send.Send(command with { ArticleId = articleId });
             return Results.Ok(response);

@@ -35,7 +35,7 @@ public class InviteReviewerCommandHandler(
             else
             {
                 var response = await _personService.GetPersonByUserIdAsync(
-                    new GetPersonByIdRequest { UserId = command.UserId.Value });
+                    new GetPersonByUserIdRequest { UserId = command.UserId.Value });
 
                 var personInfo = response.PersonInfo;
                 invitation = article.InviteReviewer(personInfo.UserId, personInfo.Email, personInfo.FirstName, personInfo.LastName, command);

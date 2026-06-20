@@ -10,7 +10,7 @@ namespace Submission.API.Endpoints
     {
         public static void Map(this IEndpointRouteBuilder app)
         {
-            app.MapPost("api/article{articleId:int}/assets/manuscript:upload", async ([FromRoute] int articleId, [FromForm] UploadManuscriptFileCommand command, ISender sender) =>
+            app.MapPost("article{articleId:int}/assets/manuscript:upload", async ([FromRoute] int articleId, [FromForm] UploadManuscriptFileCommand command, ISender sender) =>
             {
                 var response = await sender.Send(command);
                 return Results.Ok($"/api/article/{command.ArticleId}/assets/{response.Id}/download/{response.Id}");

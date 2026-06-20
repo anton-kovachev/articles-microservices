@@ -1,8 +1,10 @@
-﻿using Articles.Abstractions.Enums;
+﻿using Articles.Abstractions;
+using Articles.Abstractions.Enums;
 using Blocks.Domain;
 using ProtoBuf;
 using ProtoBuf.Grpc;
 using System.ServiceModel;
+using static ProtoBuf.Grpc.Configuration.ProtoBufMarshallerFactory;
 
 namespace Auth.Grpc;
 
@@ -41,16 +43,47 @@ public class ProfessionalProfile
 }
 
 [ProtoContract]
-public class GetPersonByIdRequest : IAuditableAction
+public class GetPersonByUserIdRequest
 {
     [ProtoMember(1)]
     public int UserId { get; set; }
+}
 
-    public DateTime CreatedOn { get; set; }
+[ProtoContract]
+public class GetPersonByIdRequest
+{
+    [ProtoMember(1)]
+    public int Id { get; set; }
+}
 
-    public int CreatedById { get; set; }
+[ProtoContract]
+public class GetPersonByEmailRequest
+{
+    [ProtoMember(1)]
+    public string Email { get; set; } = default!;
+}
 
-    public string Action => string.Empty;
+[ProtoContract]
+public class CreatePersonRequest : IPersonCreationInfo
+{
+    [ProtoMember(1)]
+    public string Email { get; set; } = default!;
+    [ProtoMember(2)]
+    public string FirstName { get; set; } = default!;
+    [ProtoMember(3)]
+    public string LastName { get; set; } = default!;
+    [ProtoMember(4)]
+    public Gender Gender { get; set; }
+    [ProtoMember(5)]
+    public Honorific? Honorific { get; set; }
+    [ProtoMember(6)]
+    public string? PictureUrl { get; set; }
+    [ProtoMember(7)]
+    public string? CompanyName { get; set; }
+    [ProtoMember(8)]
+    public string? Position { get; set; }
+    [ProtoMember(9)]
+    public string? Affiliation { get; set; }
 }
 
 [ProtoContract]
@@ -64,5 +97,11 @@ public class GetPersonResponse
 public interface IPersonService
 {
     [OperationContract]
-    ValueTask<GetPersonResponse> GetPersonByUserIdAsync(GetPersonByIdRequest request, CallContext context = default);
+    ValueTask<GetPersonResponse> GetPersonByIdAsync(GetPersonByIdRequest request, CallContext context = default);
+    [OperationContract]
+    ValueTask<GetPersonResponse> GetPersonByUserIdAsync(GetPersonByUserIdRequest request, CallContext context = default);
+    [OperationContract]
+    ValueTask<GetPersonResponse> GetPersonByEmailAsync(GetPersonByEmailRequest request, CallContext context = default);
+    [OperationContract]
+    ValueTask<GetPersonResponse> GetOrCreatePersonAsync(CreatePersonRequest request, CallContext context = default);
 }

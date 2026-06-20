@@ -15,7 +15,7 @@ public partial class UserRole
             throw new ArgumentException("Expiring date must be after the start date", nameof(userRoleInfo.ExpiringDate));
 
         var userRole = userRoleInfo.Adapt<UserRole>();
-        userRole.RoleId = (int)userRoleInfo.Type;
+        userRole.RoleId = (int)userRoleInfo.RoleType;
         return userRole;
     }
 }

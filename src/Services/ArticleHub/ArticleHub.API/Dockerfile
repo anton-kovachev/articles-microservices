@@ -11,22 +11,25 @@ EXPOSE 8080
 FROM mcr.microsoft.com/dotnet/sdk:9.0 AS build
 
 ARG BUILD_CONFIGURATION=Release
-ARG APP_NAME=Auth.API
-ARG PROJECT_PATH=Services/Auth/${APP_NAME}
+ARG APP_NAME=ArticleHub.API
+ARG PROJECT_PATH=Services/ArticleHub/${APP_NAME}
 
 WORKDIR /src/${PROJECT_PATH}
-COPY ${PROJECT_PATH}/${APP_NAME}.csproj ./
-RUN dotnet restore 
+COPY ${PROJECT_PATH}/${APP_NAME}.csproj ${PROJECT_PATH}/
+RUN dotnet restore ${PROJECT_PATH}
+
+# Copy the rest of the files after restoring dependencies
 COPY . .
 
-# This stage is used to publish the service project to be copied to the final stage
-RUN dotnet publish ${APP_NAME}.csproj -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
+# Publish the app - there is no need for "dontnet build" since "dotnet publish" will do that
+RUN dotnet publish ${PROJECT_PATH}/${APP_NAME}.csproj -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
 
-# This stage is used in production or when running from VS in regular mode (Default when not using the Debug configuration)
+# Final Image
 FROM base AS final
 WORKDIR /app
-COPY --from=publish /app/publish .
+COPY --from=build /app/publish .
 
+# We need to define the ARG again here in order to create an ENV variable for the runtime
 ARG APP_NAME
 ENV APP_NAME=${APP_NAME}
-ENTRYPOINT ["dotnet", "/app/${APP_NAME}.dll"]
+ENTRYPOINT dotnet /app/${APP_NAME}.dll

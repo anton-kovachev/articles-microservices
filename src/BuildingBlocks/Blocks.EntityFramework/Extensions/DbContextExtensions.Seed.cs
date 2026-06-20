@@ -76,9 +76,14 @@ public static partial class DbContextExtensions
         using var scope = services.CreateScope();
         var context = scope.ServiceProvider.GetRequiredService<TContext>();
 
-        using var transaction = context.Database.BeginTransaction();
-        seeder(context);
-        transaction.Commit();
+        var executionStrategy = context.Database.CreateExecutionStrategy();
+
+        executionStrategy.Execute(() =>
+        {
+            using var transaction = context.Database.BeginTransaction();
+            seeder(context);
+            transaction.Commit();
+        });
     }
 
     public static void TryReseedTable<TEntity>(this DbContext context)
