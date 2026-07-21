@@ -36,4 +36,10 @@ app
     .UseSwaggerGen();
 
 app.MapGrpcService<PersonGrpcService>();
+
+if (builder.Environment.IsDevelopment())
+{
+    app.MapGrpcReflectionService().AllowAnonymous();
+}
+
 app.Run();

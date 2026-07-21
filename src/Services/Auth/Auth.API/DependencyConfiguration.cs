@@ -39,6 +39,7 @@ public static class DependencyConfiguration
             options.ResponseCompressionLevel = System.IO.Compression.CompressionLevel.Fastest;
             options.EnableDetailedErrors = true;
         });
+        services.AddGrpcReflection();
         return services;
     }
 
